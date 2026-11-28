@@ -11,6 +11,11 @@ export interface GuideSection {
   note?: string;
 }
 
+export interface GuideFAQ {
+  question: string;
+  answer: string;
+}
+
 export interface Guide {
   slug: string;
   title: string;
@@ -22,6 +27,7 @@ export interface Guide {
   modified: string;
   readingMinutes: number;
   sections: GuideSection[];
+  faqs?: GuideFAQ[];
   sources: GuideSource[];
   related: Array<{ label: string; href: string }>;
 }
@@ -381,6 +387,16 @@ export const guides: Guide[] = [
         ]
       }
     ],
+    faqs: [
+      {
+        question: 'How do you type accent marks and umlauts (two dots) on an iPhone?',
+        answer: 'Touch and hold any letter key on your iPhone virtual keyboard. A pop-up menu of accented variations (such as ä, é, ñ, ö, ü) will appear. Slide your finger to the desired accented character and release.'
+      },
+      {
+        question: 'How do you put two dots (umlaut) over a letter on iPhone?',
+        answer: 'Press and hold the letter (such as A, E, O, or U) on the iPhone keyboard until the accent bubble pops up, then slide your finger over the letter with two dots (ä, ë, ö, ü) and lift your finger.'
+      }
+    ],
     sources: [appleIphoneKeyboard],
     related: [
       { label: 'Accent Keyboard', href: '/tools/accent-keyboard/' },
@@ -501,6 +517,20 @@ export const guides: Guide[] = [
         ]
       }
     ],
+    faqs: [
+      {
+        question: 'How do you type a hashtag on a keyboard?',
+        answer: 'On standard US keyboards for Windows and Mac, press Shift + 3. On UK Windows keyboards, press Shift + \' (the key next to Enter). On UK Mac keyboards, press Option + 3 (or Alt + 3).'
+      },
+      {
+        question: 'Where is the hashtag key on a UK keyboard?',
+        answer: 'On UK Windows PC keyboards, the hash key (#) is located on the middle row next to Enter, accessed by pressing Shift + \'. On UK Apple Mac keyboards, press Option/Alt + 3.'
+      },
+      {
+        question: 'How do you type a hashtag on a laptop without a number pad?',
+        answer: 'Use the top number row: press Shift + 3 on US layouts. Alternatively, hold Alt and type 35 on your numeric keys, or copy the # symbol directly.'
+      }
+    ],
     sources: [microsoftWindows, microsoftWordUnicode, appleMacSymbols, googleDocsSpecial, unicodeUcd],
     related: [
       { label: 'Copy & paste symbols', href: '/tools/copy-paste-symbols/' },
@@ -551,6 +581,20 @@ export const guides: Guide[] = [
           'Google Docs and Slides can insert special characters from the Insert menu and can search by Unicode value. For normal web forms, direct typing or copy/paste is usually faster.',
           'If @ appears where another symbol is expected, confirm the keyboard language shown by the operating system before changing application settings.'
         ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'What is the @ sign called?',
+        answer: 'The @ character is officially named "Commercial At" in the Unicode Standard (U+0040). It is also commonly referred to as the at sign, at symbol, at the rate symbol, or address sign.'
+      },
+      {
+        question: 'How do I type the at sign (@) on a keyboard?',
+        answer: 'On standard US keyboards, press Shift + 2. On UK Windows keyboards, press Shift + \' (the quote key). On Apple Mac keyboards, press Shift + 2.'
+      },
+      {
+        question: 'Why does my keyboard type " instead of @?',
+        answer: 'Your keyboard layout has accidentally switched between US and UK English. In the US layout, Shift + 2 produces @, whereas in the UK layout, Shift + 2 produces ". Press Windows Key + Spacebar to switch back to US English.'
       }
     ],
     sources: [microsoftWindows, microsoftWordUnicode, appleMacSymbols, googleDocsSpecial, unicodeUcd],
@@ -664,6 +708,20 @@ export const guides: Guide[] = [
         ]
       }
     ],
+    faqs: [
+      {
+        question: 'What is the difference between straight quotes and curly quotes?',
+        answer: 'Straight quotes (" and \') are standard ASCII characters (U+0022 and U+0027) used primarily in coding and plain text. Curly or smart quotes (“ ” and ‘ ’) are typographic Unicode characters used in books, articles, and formal publishing.'
+      },
+      {
+        question: 'How do you type an em dash (—) on Windows and Mac?',
+        answer: 'On Windows, hold Alt and type 0151 on the numeric keypad (or in Word, type 2014 followed by Alt + X). On Mac, press Option + Shift + Hyphen (-).'
+      },
+      {
+        question: 'What is the keyboard shortcut for double quotation marks?',
+        answer: 'On US keyboards, press Shift + \' to type double quotation marks ("). In Word, typing 201C then Alt + X inserts an opening curly quote (“), and 201D then Alt + X inserts a closing curly quote (”).'
+      }
+    ],
     sources: [microsoftWindows, microsoftWordUnicode, appleMacSymbols, googleDocsSpecial, unicodeUcd],
     related: [
       { label: 'Punctuation symbols', href: '/symbols/punctuation/' },
@@ -712,6 +770,20 @@ export const guides: Guide[] = [
         paragraphs: [
           'Microsoft Word accepts Unicode hexadecimal values followed by Alt + X. Google Docs and Slides can search Special characters by Unicode value, which is especially useful for non-ASCII mathematical brackets.'
         ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between parentheses, brackets, and braces?',
+        answer: 'Parentheses ( ) are round delimiters used for supplementary remarks and math grouping. Square brackets [ ] are used for editorial additions and programming arrays. Curly braces { } are used for computer code blocks and mathematical sets.'
+      },
+      {
+        question: 'How do you type square brackets [ ] on a keyboard?',
+        answer: 'On standard US/UK keyboards, square brackets have dedicated physical keys located directly to the right of the letter P. Press the key alone for [ or ], and hold Shift with the same key for curly braces { or }.'
+      },
+      {
+        question: 'Are brackets considered special characters?',
+        answer: 'Yes. In computing, regular expressions, and password validation, parentheses ( ), brackets [ ], and braces { } are classified as special punctuation characters because they often serve as syntax delimiters.'
       }
     ],
     sources: [microsoftWindows, microsoftWordUnicode, appleMacSymbols, googleDocsSpecial, unicodeUcd],
@@ -879,6 +951,20 @@ export const guides: Guide[] = [
         ]
       }
     ],
+    faqs: [
+      {
+        question: 'How do you type an arrow symbol (→) on a keyboard?',
+        answer: 'In Microsoft Word on Windows, type 2192 and then press Alt + X to convert it into a right arrow (→). For left arrow, type 2190 and press Alt + X. On Mac, press Control + Command + Space to open Character Viewer and type "arrow".'
+      },
+      {
+        question: 'What is the Windows Alt code for a right arrow (→)?',
+        answer: 'Hold the Alt key and type 26 on your numeric keypad to insert a right arrow (→), or Alt + 27 for a left arrow (←).'
+      },
+      {
+        question: 'How do you type arrows in plain text without shortcuts?',
+        answer: 'You can type "->" or "-->" which many apps (Word, Slack, Google Docs) automatically convert into an arrow (→). You can also copy arrow symbols (← ↑ → ↓ ↔ ↕ ⇒) directly from Symbol Toolbox.'
+      }
+    ],
     sources: [microsoftWindows, microsoftWordUnicode, appleMacSymbols, googleDocsSpecial, unicodeUcd],
     related: [
       { label: 'Arrow symbols', href: '/symbols/arrows/' },
@@ -936,6 +1022,16 @@ export const guides: Guide[] = [
         ]
       }
     ],
+    faqs: [
+      {
+        question: 'Why are Alt codes not working on my laptop keyboard?',
+        answer: 'Windows Alt codes require a dedicated numeric keypad with Num Lock turned on. The standard number keys along the top row of your keyboard will not trigger Alt codes. Use the on-screen Character Map, Windows Key + Period (.), or Word\'s Alt + X method instead.'
+      },
+      {
+        question: 'How do you type Alt codes without a numeric keypad?',
+        answer: 'Press Windows Key + Period (.) to open the Windows Emoji and Symbols panel, or in Microsoft Word, type the 4-digit Unicode hex code followed by Alt + X (e.g., 00B0 then Alt + X for the degree symbol °).'
+      }
+    ],
     sources: [microsoftWindows, microsoftWordUnicode, unicodeUcd],
     related: [
       { label: 'Alt Code Finder', href: '/tools/alt-code-finder/' },
@@ -985,6 +1081,16 @@ export const guides: Guide[] = [
         paragraphs: [
           'If the receiving system stores the code point correctly, a missing glyph on one device does not necessarily mean the text is corrupted. Test the character in another font or application before substituting a different symbol.'
         ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Why does a symbol appear as a blank square or question mark box?',
+        answer: 'A square box (often called a "tofu" or .notdef glyph) appears when the active font on your device does not contain the visual glyph for that specific Unicode character. The text data is still intact, but the font cannot display it.'
+      },
+      {
+        question: 'How do you fix a missing symbol square box?',
+        answer: 'Switch to a Unicode-complete font such as Segoe UI Symbol, Arial Unicode MS, Noto Sans, or Lucida Sans Unicode. Updating your operating system and web browser also installs newer Unicode character fonts.'
       }
     ],
     sources: [unicodeUcd, appleMacSymbols, microsoftWindows],

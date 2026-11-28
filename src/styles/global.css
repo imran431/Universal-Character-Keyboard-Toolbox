@@ -2396,6 +2396,35 @@ html[data-theme="light"] .guide-note {
   background: var(--surface-soft);
 }
 
+.faq-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.faq-card {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+
+.faq-question {
+  margin: 0 0 .4rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.faq-answer {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
 .accent-builder-card {
   min-width: 0;
   padding: 1rem;

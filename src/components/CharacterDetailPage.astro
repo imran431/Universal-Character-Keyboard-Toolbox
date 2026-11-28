@@ -24,9 +24,33 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 4, name: detail.commonName, item: new URL(`/symbols/${detail.slug}/`, Astro.site ?? Astro.url.origin).href }
   ]
 };
+
+const characterFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `What is the ${detail.commonName} (${detail.character})?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${detail.commonName} is the Unicode character ${detail.officialName} with code point ${detail.codePoint} (decimal ${detail.decimal}). ${detail.summary}`
+      }
+    },
+    {
+      '@type': 'Question',
+      name: `How do you type the ${detail.commonName} (${detail.character}) on keyboard?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: detail.quickAnswer
+      }
+    }
+  ]
+};
 ---
 <BaseLayout title={detail.title} description={detail.description}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)}></script>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(characterFaqSchema)}></script>
 
   <header class="content-header">
     <div class="container">
